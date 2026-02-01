@@ -1,0 +1,33 @@
+# documentation: https://github.com/factoriotools/factorio-docker
+# slogan: Factorio headless dedicated server for multiplayer gaming.
+# category: games
+# tags: factorio, game, server, multiplayer
+# logo: svgs/factorio.svg
+# port: 34197
+
+services:
+  factorio:
+    image: factoriotools/factorio:stable
+    ports:
+      - '${FACTORIO_PORT:-34197}:34197/udp'
+      - '${RCON_PORT:-27015}:27015/tcp'
+    environment:
+      - GENERATE_NEW_SAVE=${GENERATE_NEW_SAVE:-true}
+      - LOAD_LATEST_SAVE=${LOAD_LATEST_SAVE:-true}
+      - SAVE_NAME=${SAVE_NAME:-coolify-world}
+      - PRESET=${PRESET:-}
+      - PORT=${FACTORIO_PORT:-34197}
+      - RCON_PORT=${RCON_PORT:-27015}
+      - BIND=${BIND:-}
+      - TOKEN=${FACTORIO_TOKEN:-}
+      - USERNAME=${FACTORIO_USERNAME:-}
+      - UPDATE_MODS_ON_START=${UPDATE_MODS_ON_START:-false}
+      - UPDATE_IGNORE=${UPDATE_IGNORE:-}
+      - DLC_SPACE_AGE=${DLC_SPACE_AGE:-true}
+      - MODS=${MODS:-/factorio/mods}
+      - CONSOLE_LOG_LOCATION=${CONSOLE_LOG_LOCATION:-}
+    volumes:
+      - 'factorio-data:/factorio'
+
+volumes:
+  factorio-data:
